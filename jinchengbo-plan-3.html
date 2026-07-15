@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金成博的伟大计划3.0</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #10212b;
+      --muted: #60717d;
+      --paper: #fbf8f1;
+      --pool: #0a9bb5;
+      --deep: #08586b;
+      --sun: #f6c85f;
+      --coral: #ef6f61;
+      --mint: #9adbbd;
+      --line: rgba(16, 33, 43, 0.14);
+      --shadow: 0 24px 70px rgba(8, 88, 107, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: #ffffff;
+      background:
+        linear-gradient(180deg, rgba(4, 28, 39, 0.18), rgba(4, 28, 39, 0.76)),
+        radial-gradient(circle at 18% 24%, rgba(246, 200, 95, 0.95) 0 8rem, transparent 8.2rem),
+        radial-gradient(circle at 74% 20%, rgba(154, 219, 189, 0.72), transparent 13rem),
+        linear-gradient(135deg, #087c9a, #0bb2c2 42%, #f6c85f 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg width='240' height='120' viewBox='0 0 240 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 56c30 28 60 28 90 0s60-28 90 0 60 28 90 0v64H0z' fill='%23ffffff' fill-opacity='.18'/%3E%3Cpath d='M0 80c30 28 60 28 90 0s60-28 90 0 60 28 90 0v40H0z' fill='%23ffffff' fill-opacity='.16'/%3E%3C/svg%3E");
+      background-size: 22rem 11rem;
+      background-position: center bottom;
+      opacity: 0.9;
+      transform: translateY(1rem);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 7vw;
+      right: 7vw;
+      bottom: -5rem;
+      height: 16rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      filter: blur(1px);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 7rem 0 4.5rem;
+    }
+
+    .nav {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 16px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      text-decoration: none;
+      opacity: 0.92;
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      min-height: 2.2rem;
+      padding: 0 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 1.25rem 0 1rem;
+      font-size: clamp(3rem, 8vw, 6.7rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 690px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      line-height: 1.8;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 2.8rem;
+    }
+
+    .stat {
+      min-height: 7.2rem;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 0.55rem;
+      font-size: 1.2rem;
+    }
+
+    .stat span {
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.55;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      background: var(--paper);
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .section-note {
+      max-width: 410px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.large {
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+    }
+
+    .destination-name {
+      margin: 0 0 1rem;
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      line-height: 1.02;
+    }
+
+    .copy {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.4rem;
+      padding: 0 0.85rem;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      font-weight: 700;
+      color: var(--deep);
+    }
+
+    .notice-stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .notice {
+      padding: 1.2rem;
+      border-left: 0.45rem solid var(--coral);
+      background: #ffffff;
+      box-shadow: 0 16px 34px rgba(16, 33, 43, 0.08);
+    }
+
+    .notice:nth-child(2) {
+      border-left-color: var(--sun);
+    }
+
+    .notice:nth-child(3) {
+      border-left-color: var(--pool);
+    }
+
+    .notice b {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .notice span {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .step {
+      min-height: 14rem;
+      padding: 1.35rem;
+      background: #fffdf8;
+    }
+
+    .step-time {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0 0.65rem;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .step h3 {
+      margin: 1.1rem 0 0.65rem;
+      font-size: 1.25rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .band {
+      background:
+        linear-gradient(90deg, rgba(10, 155, 181, 0.12), rgba(246, 200, 95, 0.16)),
+        #f7f1e4;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .callout {
+      padding: 1.6rem;
+      background: var(--deep);
+      color: #ffffff;
+      min-height: 100%;
+    }
+
+    .callout h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+    }
+
+    .callout p {
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.75;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-height: 4.3rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input {
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: var(--pool);
+      flex: 0 0 auto;
+    }
+
+    .check-item span {
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .check-item small {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      line-height: 1.5;
+      margin-top: 0.2rem;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .rule {
+      padding: 1.4rem;
+      border-top: 0.35rem solid var(--pool);
+      background: #ffffff;
+      min-height: 11rem;
+    }
+
+    .rule:nth-child(2) {
+      border-top-color: var(--coral);
+    }
+
+    .rule:nth-child(3) {
+      border-top-color: var(--sun);
+    }
+
+    .rule h3 {
+      margin: 0 0 0.7rem;
+      font-size: 1.25rem;
+    }
+
+    .rule p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .footer {
+      padding: 3rem 0 4rem;
+      color: rgba(255, 255, 255, 0.82);
+      background: var(--ink);
+    }
+
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer strong {
+      color: #ffffff;
+    }
+
+    .update-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0 0.65rem;
+      background: rgba(239, 111, 97, 0.12);
+      color: #9b2f27;
+      border: 1px solid rgba(239, 111, 97, 0.28);
+      font-weight: 700;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        padding: 6.5rem 0 3rem;
+      }
+
+      .hero-grid,
+      .overview,
+      .timeline,
+      .two-col,
+      .rules {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        gap: 0;
+      }
+
+      .step {
+        min-height: auto;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 0.8rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner,
+      .wrap {
+        width: min(100% - 28px, 1120px);
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 16vw, 4.5rem);
+      }
+
+      section {
+        padding: 3.2rem 0;
+      }
+
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="页面导航">
+      <div class="nav-inner">
+        <strong>伟大计划中枢</strong>
+        <div class="nav-links">
+          <a href="#overview">目的地</a>
+          <a href="#schedule">安排</a>
+          <a href="#packing">装备</a>
+          <a href="#rules">注意</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="label">约 10 人 · 城市一日游 · 待定日期</div>
+      <h1>金成博的伟大计划3.0</h1>
+      <p class="hero-copy">本次作战目标很朴素：跟随旅游团一起出发，去海月湾水上乐园，把夏天过成有组织、有纪律、有水花的样子。具体日期、集合点和发车信息后续公布，以群内最终通知为准。</p>
+
+      <div class="hero-grid" aria-label="活动关键信息">
+        <div class="stat">
+          <strong>目的地</strong>
+          <span>海月湾水上乐园</span>
+        </div>
+        <div class="stat">
+          <strong>时间</strong>
+          <span>日期待定，按旅游团通知集合出发</span>
+        </div>
+        <div class="stat">
+          <strong>人数</strong>
+          <span>预计 10 人左右，小队规模刚刚好</span>
+        </div>
+        <div class="stat">
+          <strong>任务</strong>
+          <span>查看安排，准备装备，等候最终通知</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>目的地确认</h2>
+          <p class="section-note">先把大方向钉住，细节留给后续更新。页面上的所有待定项都可以继续补。</p>
+        </div>
+
+        <div class="overview">
+          <article class="panel large">
+            <span class="update-pill">主目的地</span>
+            <h2 class="destination-name">海月湾水上乐园</h2>
+            <p class="copy">这是一场跟随旅游团统一出发的一日出行。当前版本不展示预算，重点先让大家知道去哪、怎么准备，以及后续需要等待哪些团内通知。</p>
+            <div class="chips">
+              <span class="chip">黑龙江省牡丹江市</span>
+              <span class="chip">水上乐园</span>
+              <span class="chip">旅游团出发</span>
+              <span class="chip">一日计划</span>
+              <span class="chip">群内通知为准</span>
+            </div>
+          </article>
+
+          <aside class="notice-stack" aria-label="待确认信息">
+            <div class="notice">
+              <b>日期待公布</b>
+              <span>建议参与者先留出一个完整白天，最终日期由组织者在群内确认。</span>
+            </div>
+            <div class="notice">
+              <b>旅游团集合点待补充</b>
+              <span>跟随旅游团一起出发，具体集合地点、集合时间、发车时间后续填入。</span>
+            </div>
+            <div class="notice">
+              <b>地址待核对</b>
+              <span>如需导航，请以组织者后续发出的定位或地址为准，避免走错入口。</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="band">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>当天安排草案</h2>
+          <p class="section-note">时间还没定死，所以先按“跟团集合、统一发车、白天游玩、傍晚返程”的节奏排。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="step">
+            <span class="step-time">集合前</span>
+            <h3>确认能去</h3>
+            <p>看到最终通知后确认是否参加，并检查装备清单。涉及旅游团出发，最好尽早确认人数。</p>
+          </article>
+          <article class="step">
+            <span class="step-time">出发时</span>
+            <h3>跟团出发</h3>
+            <p>集合地点、集合时间和发车时间待公布。建议提前到场，避免错过旅游团统一发车。</p>
+          </article>
+          <article class="step">
+            <span class="step-time">游玩中</span>
+            <h3>分组行动</h3>
+            <p>可以按项目兴趣自然分组，重要物品集中看管。需要临时离队时在群里说一声。</p>
+          </article>
+          <article class="step">
+            <span class="step-time">结束前</span>
+            <h3>清点返程</h3>
+            <p>换衣、收东西、确认手机钱包证件都在，再决定是否一起吃饭或各自回家。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="packing">
+      <div class="wrap">
+        <div class="two-col">
+          <aside class="callout">
+            <h2>装备清单</h2>
+            <p>这部分是给每个人自查用的。勾选状态会保存在当前浏览器里，适合出门前再过一遍。</p>
+          </aside>
+
+          <div class="checklist" aria-label="携带物品清单">
+            <label class="check-item">
+              <input type="checkbox" data-pack="swimsuit">
+              <span>泳衣/泳裤<small>提前确认尺码和舒适度。</small></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-pack="slippers">
+              <span>拖鞋/凉鞋<small>防滑优先，别让脚临场抗议。</small></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-pack="towel">
+              <span>毛巾<small>大毛巾或速干毛巾都可以。</small></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-pack="clothes">
+              <span>换洗衣物<small>至少准备一套干爽衣服。</small></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-pack="waterproof">
+              <span>防水袋<small>手机、证件、现金分开放。</small></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-pack="id">
+              <span>身份证/学生证<small>如需购票或核验会用到。</small></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-pack="sunscreen">
+              <span>防晒用品<small>防晒霜、帽子、墨镜按需带。</small></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-pack="water">
+              <span>饮用水<small>先带一瓶，现场再按需补给。</small></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="band">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>参与者须知</h2>
+          <p class="section-note">这不是规章制度，只是为了让十个人的行动像一个小队，而不是十条随机泳道。</p>
+        </div>
+
+        <div class="rules">
+          <article class="rule">
+            <h3>以群内最终通知为准</h3>
+            <p>日期、集合点、发车时间、门票和营业情况都可能调整。最终版本发布后，大家按最后一条通知执行。</p>
+          </article>
+          <article class="rule">
+            <h3>贵重物品少带</h3>
+            <p>手机和证件做好防水，现金少量即可。临时放包时尽量结伴看管。</p>
+          </article>
+          <article class="rule">
+            <h3>安全优先</h3>
+            <p>身体不舒服及时说，不逞强，不单独长时间离队。快乐很好，完整返航更重要。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>金成博的伟大计划3.0</strong>
+      <span>当前版本：目的地与跟团出发方式已确认，日期、集合点与发车时间待更新。</span>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "great-plan-3-packing";
+    const inputs = Array.from(document.querySelectorAll("[data-pack]"));
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    inputs.forEach((input) => {
+      input.checked = Boolean(saved[input.dataset.pack]);
+      input.addEventListener("change", () => {
+        saved[input.dataset.pack] = input.checked;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      });
+    });
+  </script>
+</body>
+</html>
